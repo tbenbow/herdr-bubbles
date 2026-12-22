@@ -178,7 +178,7 @@ export default class Chat extends View {
 
   tick(cx) {
     this.pick();
-    if (window()?.active === false) return;
+    if (window()?.active === false && this.raw !== null) return;
     this.tickN = (this.tickN || 0) + 1;
     if (this.tickN % 5 === 0) this.dirty = true;
     if (!this.dirty || this.loading) return;
