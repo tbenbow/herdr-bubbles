@@ -1,0 +1,7 @@
+{
+  "place": "none",
+  "title": "Bubbles",
+  "palette": [
+    { "title": "Bubbles", "command": "pane.split", "args": { "direction": "right", "mod": "bubbles" }, "words": "claude chat reader markdown transcript questions" }
+  ]
+}
