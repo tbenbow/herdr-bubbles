@@ -60,9 +60,40 @@ Ask every question you need answered through this block, not in prose. Put your 
 My reply restates each question with its answer.
 ````
 
-## Optional: a side-panel toggle
+## Optional: a Bubbles button in the tab bar
 
-To keep it in a side panel instead of a split pane, add a block with `"content": { "mod": "bubbles" }` to a personal layout and a button that shows it. Without `props.terminal`, the mod follows the focused terminal. `mods/bubbles/chat.svg` is an icon for the button.
+Herdr mods can't add a button to the tab bar on their own: the buttons next to Files and Changes are drawn by the `sheet-tabs` mod, and the panel they open is a block in the layout. So the button is wired into a personal copy of each. Ask your agent to "add the Bubbles panel button from the README", or do it by hand. These steps are written against Herdr's stock `main` layout.
+
+1. **Work on personal copies.** If you are still on the shipped layout, clone it and its tab bar, then point the clone at the copied tab bar (replace `"mod": "sheet-tabs"` with `"mod": "my-sheet-tabs"` in `layouts/my-main.json`):
+
+   ```sh
+   herdr-app do layout.clone '{"name":"main","as":"my-main"}'
+   herdr-app do mod.clone '{"name":"sheet-tabs","as":"my-sheet-tabs"}'
+   ```
+
+2. **Add the panel to the layout.** In `layouts/my-main.json`, find the stack with `"id": "panel-body"` and add a child after `changes`:
+
+   ```json
+   { "id": "bubbles", "type": "block", "content": { "mod": "bubbles" } }
+   ```
+
+3. **Add the button.** In `mods/my-sheet-tabs/main.js`:
+
+   - Make the panel always available. Change
+     `const enabled = shared("workspace.panels") ?? ["files", "changes"];` to
+     `const enabled = [...(shared("workspace.panels") ?? ["files", "changes"]), "bubbles"];`
+   - Reserve room for the label: add `+ 84` to the end of the `panelWidths` sum, and add `|| panel === "bubbles"` to the `iconWidths` filter.
+   - Draw it. After the `panelButton("changes", …)` line, add:
+
+     ```js
+     .when(panelIcons, el => el.child(panelButton("bubbles", "Bubbles", "mods/bubbles/chat.svg")))
+     ```
+
+4. **Check both mods:** `herdr-app check mods/my-sheet-tabs` and `herdr-app check mods/bubbles`.
+
+The button toggles the side panel like Files and Changes do. In the panel the mod has no `terminal` prop, so it follows the Claude session in the tab you are looking at.
+
+Line contents in `sheet-tabs` can change between Herdr versions; if a line above no longer matches, apply the same three changes wherever the Files and Changes buttons are defined.
 
 ## What it does on your machine
 

@@ -56,6 +56,7 @@ All colours come from the current theme.
 - Messages sent this way arrive wrapped in `<pasted_content>` tags; strip them, and `<system-reminder>` blocks, from human messages.
 - Not handled: Claude Code's permission prompts and its built-in question picker stay in the terminal.
 - Clipboard image paste is macOS-only.
+- **A mod cannot add its own tab-bar button.** The buttons belong to `sheet-tabs` and the panel to the layout; the README lists the edits to personal copies of both.
 
 ## Done when
 
