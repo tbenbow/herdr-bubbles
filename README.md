@@ -2,7 +2,7 @@
 
 A [Herdr](https://herdr.dev) mod: a readable chat view for a Claude Code terminal. Claude's replies render as markdown, its questions become a form, and your answers, message and attachments go back as one reply.
 
-<img src="preview.png" alt="Bubbles" width="640">
+![Bubbles](preview.png)
 
 ## Install
 
